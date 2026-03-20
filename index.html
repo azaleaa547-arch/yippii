@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Special Message for You 🤍</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #fcf9f5;
+            --card-bg: #ffffff;
+            --accent: #b89c81; /* Warna earth tone estetik */
+            --text-main: #4a423d;
+            --text-muted: #8c837a;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Container Pesan Utama */
+        .main-container {
+            background: var(--card-bg);
+            max-width: 550px;
+            padding: 40px;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.03);
+            text-align: center;
+            margin-top: 40px;
+            border: 1px solid #eee;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: var(--accent);
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+        }
+
+        .content {
+            line-height: 1.8;
+            font-size: 0.95rem;
+            text-align: left;
+            color: var(--text-main);
+        }
+
+        .highlight {
+            color: var(--accent);
+            font-weight: 600;
+        }
+
+        /* Secreto Section */
+        .secreto-section {
+            width: 100%;
+            max-width: 550px;
+            margin-top: 50px;
+        }
+
+        h3 {
+            text-align: center;
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .input-box {
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+            margin-bottom: 30px;
+        }
+
+        textarea {
+            width: 100%;
+            border: none;
+            outline: none;
+            resize: none;
+            font-family: inherit;
+            font-size: 0.9rem;
+            background: transparent;
+        }
+
+        .btn-send {
+            background-color: var(--accent);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            float: right;
+            font-weight: 600;
+            transition: 0.3s;
+            margin-top: 10px;
+        }
+
+        .btn-send:hover {
+            transform: scale(1.05);
+            filter: brightness(0.9);
+        }
+
+        /* Board Pesan (Pinterest Style) */
+        #board {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .msg-card {
+            background: white;
+            padding: 15px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.02);
+            border: 1px solid #f0f0f0;
+            animation: slideUp 0.6s ease-out forwards;
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            margin-top: 100px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <h1>Eid Mubarak! 🤍</h1>
+        <div class="content">
+            Minal aidzin wal faidzin, mohon maaf lahir dan batin yaa 🤍✨<br><br>
+            Walaupun kita sekarang jarang chat, jarang cerita kayak dulu, tapi jujur aku nggak pernah nganggep kamu cuma sekadar <span class="highlight">“temen biasa”</span>. Kamu tetap temen deket aku, yang pernah ada di banyak momen penting dalam hidup aku 🤍<br><br>
+            Maaf ya kalau selama ini aku jarang nyapa duluan, jarang nanya kabar, atau terkesan jauh. Bukan karena aku lupa atau nggak peduli, tapi kadang keadaan aja yang bikin kita jadi nggak seintens dulu.<br><br>
+            Di hari yang fitri ini, aku pengen minta maaf atas semua kesalahan aku, baik yang disengaja maupun nggak. Kalau pernah ada kata atau sikap aku yang bikin kamu nggak enak hati, aku bener-bener minta maaf 🙏<br><br>
+            Terima kasih ya, walaupun kita jarang komunikasi, tapi kenangan dan hubungan kita tetap berarti buat aku. Semoga ke depannya kita masih bisa saling ingat, saling support, dan mungkin bisa deket lagi kayak dulu 💛<br><br>
+            Semoga kamu selalu sehat, bahagia, dan segala hal baik datang ke hidup kamu. Jaga diri baik-baik yaa 🤍<br><br>
+            <b>Selamat Hari Raya Idul Fitri! Maaf lahir dan batin ✨</b>
+        </div>
+    </div>
+
+    <div class="secreto-section">
+        <h3>— Leave a message for me —</h3>
+        
+        <div class="input-box">
+            <textarea id="msgInput" rows="3" placeholder="Tulis pesan rahasia di sini..."></textarea>
+            <button class="btn-send" onclick="addMessage()">Kirim ✨</button>
+            <div style="clear: both;"></div>
+        </div>
+
+        <div id="board">
+            </div>
+    </div>
+
+    <footer>Made with 🤍 for a special friend</footer>
+
+    <script>
+        const board = document.getElementById('board');
+        const input = document.getElementById('msgInput');
+
+        // Mengambil pesan dari LocalStorage
+        function displayMessages() {
+            const messages = JSON.parse(localStorage.getItem('eidMessages')) || [];
+            board.innerHTML = '';
+            messages.forEach(text => {
+                const card = document.createElement('div');
+                card.className = 'msg-card';
+                card.textContent = text;
+                board.appendChild(card);
+            });
+        }
+
+        // Menambah pesan baru
+        function addMessage() {
+            const val = input.value.trim();
+            if (val === "") return;
+
+            const messages = JSON.parse(localStorage.getItem('eidMessages')) || [];
+            messages.unshift(val); // Taruh pesan terbaru di paling depan
+            localStorage.setItem('eidMessages', JSON.stringify(messages));
+            
+            input.value = "";
+            displayMessages();
+        }
+
+        // Jalankan fungsi saat halaman dimuat
+        displayMessages();
+    </script>
+
+</body>
+</html>
